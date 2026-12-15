@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1415" />
+    <meta name="description" content="用一台相機即時觀察人體 3D 骨架與站坐姿勢。" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>動作觀測</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="brand"><span class="brand-icon"><i data-lucide="activity"></i></span><span>動作觀測</span></div>
+        <span class="local-label"><i data-lucide="shield-check"></i> 本機運算</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">即時姿勢追蹤</h1>
+        <p>用單一相機估計 <span>3D</span> 骨架，即時辨識站姿與坐姿。</p>
+      </section>
+
+      <section class="controls" aria-label="相機控制">
+        <div class="camera-picker">
+          <label for="camera-source"><i data-lucide="video"></i><span>相機來源</span></label>
+          <div class="select-wrap">
+            <select id="camera-source"><option value="">預設相機</option></select>
+            <i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+        <button class="primary" id="camera-toggle" type="button">
+          <span id="start-icon"><i data-lucide="play"></i></span>
+          <span id="stop-icon" hidden><i data-lucide="square"></i></span>
+          <span id="camera-action">啟動相機</span>
+        </button>
+      </section>
+      <p id="camera-error" class="error" role="alert" hidden></p>
+
+      <section class="panels" aria-label="即時觀測畫面">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2><i data-lucide="video"></i>相機畫面</h2>
+            <span class="state-pill" id="camera-pill"><span></span><b id="camera-state" role="status">相機關閉</b></span>
+          </div>
+          <div class="viewport camera-view" id="camera-view">
+            <video id="camera" autoplay muted playsinline aria-label="即時相機畫面"></video>
+            <div class="frame reticle" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="placeholder-icon"><i data-lucide="camera"></i></span>
+              <strong id="camera-message">等待相機啟動</strong>
+              <p id="camera-hint">啟動後允許瀏覽器使用相機</p>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span><i data-lucide="scan-line"></i> 讓肩膀、髖部和膝蓋入鏡</span>
+            <span id="resolution" class="mono"></span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2><i data-lucide="box"></i>3D 骨架</h2>
+            <span class="state-pill" id="skeleton-pill"><span></span><b id="skeleton-state" role="status">等待追蹤</b></span>
+          </div>
+          <div class="viewport skeleton-view" id="skeleton-view">
+            <canvas id="skeleton" aria-label="3D 骨架。綠色為可見部分，橘色虛線為推估位置。可拖曳或使用方向鍵旋轉視角。" tabindex="0"></canvas>
+            <span class="reference-tag" id="reference-tag">參考骨架</span>
+            <button type="button" class="reset-view" id="reset-view" title="重設視角" aria-label="重設視角"><i data-lucide="rotate-ccw"></i></button>
+          </div>
+          <div class="panel-footer">
+            <span class="legend">
+              <span class="legend-key"><span class="legend-line"></span>可見骨架</span>
+              <span class="legend-key"><span class="legend-line legend-estimate"></span>出框或遮擋推估</span>
+            </span>
+            <span class="orbit-hint"><i data-lucide="mouse"></i> 拖曳旋轉</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="result" aria-labelledby="result-heading">
+        <div class="result-main">
+          <span class="result-icon"><i data-lucide="person-standing"></i></span>
+          <div>
+            <h2 id="result-heading">姿勢判定</h2>
+            <p id="posture-state" role="status">等待辨識</p>
+          </div>
+        </div>
+        <p class="result-detail" id="posture-detail">讓一側肩膀、髖部與膝蓋保持清楚可見。</p>
+      </section>
+
+      <footer class="footer"><span><i data-lucide="lock-keyhole"></i> 影像僅在此裝置處理</span><span>單人追蹤 <span class="footer-divider">·</span> 33 個身體關鍵點</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
