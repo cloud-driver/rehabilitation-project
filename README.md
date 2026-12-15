@@ -2,7 +2,11 @@
 
 用一台相機估計單人的 3D 骨架，並即時辨識站姿與坐姿。相機畫面及姿勢推論均在目前裝置處理。
 
-## 啟動
+## 線上使用
+
+用 Chrome 或 Edge 開啟 [動作觀測](https://esys.hasaki.idv.tw/rehabilitation-project/)，按「啟動相機」並允許相機權限。
+
+## 本機啟動
 
 使用 Node.js 22.12 或更新版本。
 
