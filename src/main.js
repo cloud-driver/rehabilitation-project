@@ -5,6 +5,7 @@ import {
 } from 'lucide';
 import { measurePosture, PostureHistory } from './posture.js';
 import { SkeletonView } from './skeleton.js';
+import { measureSeatHeights, SitStandCounter } from './sit-stand-counter.js';
 import './style.css';
 import './training-timer.js';
 
@@ -23,6 +24,15 @@ const toggle = element('camera-toggle');
 const errorBanner = element('camera-error');
 const skeleton = new SkeletonView(element('skeleton'), element('reset-view'));
 const media = navigator.mediaDevices;
+const repetitions = new SitStandCounter();
+const repTotal = element('rep-total');
+const repReset = element('rep-reset');
+const repHint = element('rep-hint');
+const repPrompts = {
+  seat: '請先坐穩。',
+  stand: '準備起身。',
+  return: '請坐回椅子。',
+};
 const WAITING_DETAIL = '讓一側肩膀、髖部與膝蓋保持清楚可見。';
 const postureCopy = {
   idle: ['等待辨識', WAITING_DETAIL, 'idle'],
@@ -56,6 +66,18 @@ function showPosture(key) {
   setText(element('posture-state'), label);
   setText(element('posture-detail'), detail);
   element('posture-state').closest('.result').dataset.tone = tone;
+}
+
+function showRepetitions(posture = lastPosture) {
+  setText(repTotal, String(repetitions.count));
+  let hint = repPrompts[repetitions.phase];
+  if (!active) {
+    hint = '啟動相機後開始計數。';
+  } else if (posture === 'missing' || posture === 'occluded' || posture === 'paused') {
+    hint = '請讓肩膀、髖部和膝蓋入鏡。';
+  }
+  setText(repHint, hint);
+  repReset.disabled = repetitions.count === 0;
 }
 
 async function refreshCameras() {
@@ -102,6 +124,8 @@ function stopCamera() {
   setPill('camera', '相機關閉', 'idle');
   setPill('skeleton', '等待追蹤', 'idle');
   showPosture('idle');
+  repetitions.interrupt();
+  showRepetitions();
 }
 
 function showError(message) {
@@ -129,7 +153,11 @@ function receivePose(session, data) {
   skeleton.update(data.image, data.world, { posture });
   const tracking = Boolean(data.world?.length && data.image?.length);
   setPill('skeleton', tracking ? '即時追蹤' : '搜尋人體', tracking ? 'live' : 'pending');
-  showPosture(session.history.update(posture, data.timestamp));
+  const confirmedPosture = session.history.update(posture, data.timestamp);
+  showPosture(confirmedPosture);
+  repetitions.update(confirmedPosture === posture ? posture : 'unknown', data.timestamp,
+    measureSeatHeights(data.image));
+  showRepetitions(confirmedPosture);
 }
 
 function handleTrackingError(stage, message) {
@@ -152,6 +180,8 @@ function processVideo(session, now) {
     skeleton.update(null, null);
     setPill('skeleton', '等待畫面', 'pending');
     showPosture('paused');
+    repetitions.interrupt();
+    showRepetitions();
   }
 
   const currentTime = video.currentTime;
@@ -237,6 +267,7 @@ async function startCamera(deviceId) {
   setText(element('camera-hint'), '若瀏覽器詢問相機權限，請選擇允許');
   setPill('camera', '開啟中', 'pending');
   showPosture('starting');
+  showRepetitions();
 
   try {
     const stream = await media.getUserMedia({
@@ -276,6 +307,10 @@ async function startCamera(deviceId) {
   }
 }
 
+repReset.addEventListener('click', () => {
+  repetitions.reset();
+  showRepetitions();
+});
 toggle.addEventListener('click', () => {
   if (active) stopCamera();
   else startCamera(source.value);

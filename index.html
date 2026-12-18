@@ -105,16 +105,28 @@
         </article>
       </section>
 
-      <section class="result" aria-labelledby="result-heading">
-        <div class="result-main">
-          <span class="result-icon"><i data-lucide="person-standing"></i></span>
-          <div>
-            <h2 id="result-heading">姿勢判定</h2>
-            <p id="posture-state" role="status">等待辨識</p>
+      <div class="results">
+        <section class="result" aria-labelledby="result-heading">
+          <div class="result-main">
+            <span class="result-icon"><i data-lucide="person-standing"></i></span>
+            <div>
+              <h2 id="result-heading">姿勢判定</h2>
+              <p id="posture-state" role="status">等待辨識</p>
+            </div>
           </div>
-        </div>
-        <p class="result-detail" id="posture-detail">讓一側肩膀、髖部與膝蓋保持清楚可見。</p>
-      </section>
+          <p class="result-detail" id="posture-detail">讓一側肩膀、髖部與膝蓋保持清楚可見。</p>
+        </section>
+        <section class="rep-counter" aria-labelledby="rep-heading">
+          <div class="rep-copy">
+            <h2 id="rep-heading">起立坐下次數</h2>
+            <p id="rep-hint">啟動相機後開始計數。</p>
+          </div>
+          <p class="rep-score" role="status" aria-atomic="true"><strong id="rep-total">0</strong> 次</p>
+          <button class="secondary" type="button" id="rep-reset" disabled>
+            <i data-lucide="rotate-ccw"></i>次數歸零
+          </button>
+        </section>
+      </div>
 
       <div class="training-guide">
         <section class="panel demo-panel" aria-labelledby="demo-heading">
