@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d1415" />
-    <meta name="description" content="用一台相機即時觀察人體 3D 骨架與站坐姿勢。" />
+    <meta name="description" content="觀看坐站示範影片、跟著節拍練習，並即時觀察 3D 骨架。" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>動作觀測</title>
   </head>
@@ -18,8 +18,11 @@
 
     <main class="shell">
       <section class="intro" aria-labelledby="title">
-        <h1 id="title">即時姿勢追蹤</h1>
-        <p>用單一相機估計 <span>3D</span> 骨架，即時辨識站姿與坐姿。</p>
+        <div>
+          <h1 id="title">坐站訓練</h1>
+          <p>觀看示範、跟著節拍練習，並即時觀察 3D 骨架。</p>
+        </div>
+        <a class="safety-link" href="#safety"><i data-lucide="triangle-alert"></i>訓練前請先閱讀安全須知</a>
       </section>
 
       <section class="controls" aria-label="相機控制">
@@ -38,7 +41,7 @@
       </section>
       <p id="camera-error" class="error" role="alert" hidden></p>
 
-      <section class="panels" aria-label="即時觀測畫面">
+      <section class="panels" aria-label="即時觀測與訓練計時">
         <article class="panel">
           <div class="panel-heading">
             <h2><i data-lucide="video"></i>相機畫面</h2>
@@ -77,6 +80,29 @@
             <span class="orbit-hint"><i data-lucide="mouse"></i> 拖曳旋轉</span>
           </div>
         </article>
+
+        <article class="panel timer-panel" aria-labelledby="timer-heading">
+          <div class="panel-heading">
+            <h2 id="timer-heading"><i data-lucide="timer"></i>訓練計時</h2>
+          </div>
+          <div class="timer-content">
+            <p id="training-state" class="timer-state" role="status">尚未開始</p>
+            <p id="training-time" class="timer-value" role="timer" aria-label="已訓練秒數">0</p>
+            <p class="timer-unit">秒</p>
+            <div class="timer-controls">
+              <button type="button" class="primary" id="training-toggle">
+                <span id="timer-play"><i data-lucide="play"></i></span>
+                <span id="timer-pause" hidden><i data-lucide="pause"></i></span>
+                <span id="timer-action">開始計時</span>
+              </button>
+              <button type="button" class="secondary" id="training-reset" disabled>
+                <i data-lucide="rotate-ccw"></i>歸零
+              </button>
+            </div>
+            <p class="timer-beat"><i data-lucide="volume-2"></i>每秒一拍</p>
+            <p id="training-error" class="timer-error" role="alert" hidden></p>
+          </div>
+        </article>
       </section>
 
       <section class="result" aria-labelledby="result-heading">
@@ -89,6 +115,58 @@
         </div>
         <p class="result-detail" id="posture-detail">讓一側肩膀、髖部與膝蓋保持清楚可見。</p>
       </section>
+
+      <div class="training-guide">
+        <section class="panel demo-panel" aria-labelledby="demo-heading">
+          <div class="panel-heading">
+            <h2 id="demo-heading"><i data-lucide="clapperboard"></i>坐站動作示範影片</h2>
+          </div>
+          <video id="training-video" class="demo-video" controls playsinline preload="metadata"
+            width="1280" height="720" poster="./training/sit-to-stand-poster.jpg" aria-labelledby="demo-heading">
+            <source src="./training/sit-to-stand.mp4" type="video/mp4" />
+            <a href="./training/sit-to-stand.mp4">開啟坐站動作示範影片</a>
+          </video>
+        </section>
+
+        <section class="panel safety-panel" id="safety" aria-labelledby="safety-heading" tabindex="-1">
+          <div class="panel-heading">
+            <h2 id="safety-heading"><i data-lucide="triangle-alert"></i>安全須知</h2>
+          </div>
+          <div class="safety-content">
+            <section class="safety-intro" aria-labelledby="safety-intro-heading">
+              <h3 id="safety-intro-heading">先了解</h3>
+              <ol>
+                <li>這個網頁只供示範與練習參考，不是醫療工具。它不能判斷動作是否安全，也不能取代醫師或物理治療師。復健動作請照專業人員的指示做。</li>
+              </ol>
+            </section>
+            <section aria-labelledby="safety-location-heading">
+              <h3 id="safety-location-heading">地點</h3>
+              <ol start="2">
+                <li>選平坦、乾燥、不會滑的地板。不要在濕滑的浴室、廚房或樓梯旁使用。</li>
+                <li>準備一張穩固、有椅背的椅子，必要時可以扶著。</li>
+                <li>清出活動空間。移開小地毯、電線、矮凳，保持光線明亮。</li>
+              </ol>
+            </section>
+            <section aria-labelledby="safety-equipment-heading">
+              <h3 id="safety-equipment-heading">工具</h3>
+              <ol start="5">
+                <li>把手機或電腦放穩，避免手持。鏡頭約在腰到胸的高度，距離約 2～3 步，要拍得到肩膀、髖部和膝蓋。</li>
+                <li>穿合身衣服和防滑鞋或防滑襪。寬鬆的衣服會遮住關節，拖鞋和光腳容易滑倒。</li>
+                <li>畫面結果只能參考。光線不足、視角不佳或遮擋都可能造成誤差。手機盡量放平，若鏡頭傾斜超過約 20 度，請先調整角度。</li>
+              </ol>
+            </section>
+            <section aria-labelledby="safety-health-heading">
+              <h3 id="safety-health-heading">身體狀況</h3>
+              <ol start="8">
+                <li class="safety-stop"><strong>出現胸悶、胸痛、喘、頭暈、冒冷汗、無力或劇烈疼痛，請立即停止。</strong> 出現胸痛、胸悶、呼吸困難、冒冷汗、突然無力或其他嚴重症狀，請 <strong>立即撥打 119</strong>。若為其他輕微不適，可在安全的情況下坐下休息並告訴家人。未好轉時請聯絡醫師。</li>
+                <li>剛動過手術、曾中風、有巴金森氏症、最近跌倒過、常頭暈，或醫師告知應避免某些動作時，請先詢問醫師或治療師。</li>
+                <li>量力而為，最好有家人陪伴。累了就休息，做不到沒關係。太餓或剛吃飽時先休息。</li>
+              </ol>
+              <p class="safety-source"><a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&amp;pid=15009" target="_blank" rel="noopener">國民健康署急症警訊</a></p>
+            </section>
+          </div>
+        </section>
+      </div>
 
       <footer class="footer"><span><i data-lucide="lock-keyhole"></i> 影像僅在此裝置處理</span><span>單人追蹤 <span class="footer-divider">·</span> 33 個身體關鍵點</span></footer>
     </main>

@@ -1,13 +1,19 @@
 import {
-  Activity, Box, Camera, ChevronDown, LockKeyhole, Mouse, PersonStanding,
-  Play, RotateCcw, ScanLine, ShieldCheck, Square, Video, createIcons,
+  Activity, Box, Camera, ChevronDown, Clapperboard, LockKeyhole, Mouse, Pause,
+  PersonStanding, Play, RotateCcw, ScanLine, ShieldCheck, Square, Timer, TriangleAlert,
+  Video, Volume2, createIcons,
 } from 'lucide';
 import { measurePosture, PostureHistory } from './posture.js';
 import { SkeletonView } from './skeleton.js';
 import './style.css';
+import './training-timer.js';
 
 createIcons({
-  icons: { Activity, Box, Camera, ChevronDown, LockKeyhole, Mouse, PersonStanding, Play, RotateCcw, ScanLine, ShieldCheck, Square, Video },
+  icons: {
+    Activity, Box, Camera, ChevronDown, Clapperboard, LockKeyhole, Mouse, Pause,
+    PersonStanding, Play, RotateCcw, ScanLine, ShieldCheck, Square, Timer, TriangleAlert,
+    Video, Volume2,
+  },
 });
 
 const element = (id) => document.getElementById(id);
